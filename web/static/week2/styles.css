@@ -2,8 +2,8 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 a:focus-visible {
-    outline: 3px solid #2563eb;
-    outline-offset: 2px;
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
 }
 
 .interest-form {
@@ -22,7 +22,7 @@ a:focus-visible {
   min-height: 2.75rem;
 }
 
-#catalog{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+#catalog {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 }
