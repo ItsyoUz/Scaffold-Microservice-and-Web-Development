@@ -24,30 +24,32 @@ const CatalogValidationErrorSchema = t.Object({
 })
 
 
-export const app = new Elysia().get(
-  "/api/v1/catalog/products",
-  ({ query, set }) => {
-    const value = query.available
-    if (value !== undefined && value !== "true" && value !== "false") {
-      set.status = 422
-      return {
-        error: {
-          code: "VALIDATION_ERROR",
-          message: "available must be true or false",
-          details: [{ field: "available", reason: "invalid_value" }],
-        },
+export const app = new Elysia()
+  .get("/health", () => ({ status: "ok" }))
+  .get(
+    "/api/v1/catalog/products",
+    ({ query, set }) => {
+      const value = query.available
+      if (value !== undefined && value !== "true" && value !== "false") {
+        set.status = 422
+        return {
+          error: {
+            code: "VALIDATION_ERROR",
+            message: "available must be true or false",
+            details: [{ field: "available", reason: "invalid_value" }],
+          },
+        }
       }
-    }
 
-    const available =
-      value === undefined ? undefined : value === "true"
-    return { data: getCatalogProducts(available) }
-  },
-  {
-    query: t.Object({ available: t.Optional(t.String()) }),
-    response: {
-      200: CatalogListSchema,
-      422: CatalogValidationErrorSchema,
+      const available =
+        value === undefined ? undefined : value === "true"
+      return { data: getCatalogProducts(available) }
     },
-  },
-)
+    {
+      query: t.Object({ available: t.Optional(t.String()) }),
+      response: {
+        200: CatalogListSchema,
+        422: CatalogValidationErrorSchema,
+      },
+    },
+  )
