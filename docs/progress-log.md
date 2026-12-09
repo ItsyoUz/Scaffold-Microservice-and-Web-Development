@@ -24,21 +24,17 @@ act2
 - [x] Route ตรวจตัวตนก่อน role และแยกผลที่คาด 401, 403 และ 200
 
 ```bash
-  # 1. ไม่มี cookie -> 401
-  curl -i http://localhost:3000/api/v1/week7/demo/products
-  curl -i http://localhost:3000/api/v1/week7/demo/admin/audit
+# /products: 401 → 401 → 200 → 200
+curl -i http://localhost:3000/api/v1/week7/demo/products
+curl -i -b "demo_session=unknown" http://localhost:3000/api/v1/week7/demo/products
+curl -i -b "demo_session=week7-test-buyer" http://localhost:3000/api/v1/week7/demo/products
+curl -i -b "demo_session=week7-test-admin" http://localhost:3000/api/v1/week7/demo/products
 
-  # 2. session ไม่รู้จัก -> 401
-  curl -i -b "demo_session=unknown" http://localhost:3000/api/v1/week7/demo/products
-  curl -i -b "demo_session=unknown" http://localhost:3000/api/v1/week7/demo/admin/audit
-
-  # 3. buyer -> 200 ที่ /products, 403 ที่ /admin/audit
-  curl -i -H "demo_session=week7-test-buyer" http://localhost:3000/api/v1/week7/demo/products
-  curl -i -H "demo_session=week7-test-buyer" http://localhost:3000/api/v1/week7/demo/admin/audit
-
-  # 4. admin -> 200 ทั้งคู่
-  curl -i -b "demo_session=week7-test-admin" http://localhost:3000/api/v1/week7/demo/products
-  curl -i -b "demo_session=week7-test-admin" http://localhost:3000/api/v1/week7/demo/admin/audit
+# /admin/audit: 401 → 401 → 403 → 200
+curl -i http://localhost:3000/api/v1/week7/demo/admin/audit
+curl -i -b "demo_session=unknown" http://localhost:3000/api/v1/week7/demo/admin/audit
+curl -i -b "demo_session=week7-test-buyer" http://localhost:3000/api/v1/week7/demo/admin/audit
+curl -i -b "demo_session=week7-test-admin" http://localhost:3000/api/v1/week7/demo/admin/audit
 ```
 
 - [x] ตรวจ /health, routes เดิม และไฟล์ที่เปลี่ยนทั้งหมดอยู่ในขอบเขต
