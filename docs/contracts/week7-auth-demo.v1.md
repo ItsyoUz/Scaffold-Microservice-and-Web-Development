@@ -20,4 +20,4 @@ Status: PROPOSED — local teaching fixture only
 | week7-test-buyer | buyer-01 / buyer | 403 | `{"error":{"code":"FORBIDDEN"}}` | ข้อมูล admin audit |
 | week7-test-admin | admin-01 / admin | 200 | `{"data":{"allowed":true}}` | ข้อมูลอื่นนอกขอบเขต |
 
-ข้อจำกัด: เป็นข้อเสนอ demo เท่านั้น ยังไม่ได้รับรอง ไม่ใช่ระบบ login จริง และไม่มีการส่ง contract นี้ให้ Web ใช้ (ข้อมูลและผลลัพธ์ทั้งหมดในเอกสารสถานะ PROPOSED เป็นค่าที่คาดหวังจากการออกแบบ ยังไม่ใช่หลักฐานว่าระบบทำงานจริง)
+ข้อจำกัด: เป็นข้อเสนอ demo เท่านั้น ยังไม่ได้รับรอง ไม่ใช่ระบบ login จริง และไม่มีการส่ง contract นี้ให้ Web ใช้ 
